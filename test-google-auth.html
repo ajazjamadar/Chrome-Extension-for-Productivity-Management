@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Google Auth</title>
+</head>
+<body>
+    <h1>Test Google Authentication</h1>
+    <button onclick="testGoogleAuth()">Test Google Login</button>
+    <div id="result"></div>
+
+    <script>
+        async function testGoogleAuth() {
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        credentials: {
+                            provider: 'google',
+                            user: {
+                                id: 'test-123',
+                                name: 'Test User',
+                                email: 'test@gmail.com'
+                            }
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                document.getElementById('result').innerHTML = 
+                    '<h3>Result:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    
+                console.log('API Response:', data);
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    '<h3>Error:</h3><p>' + error.message + '</p>';
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

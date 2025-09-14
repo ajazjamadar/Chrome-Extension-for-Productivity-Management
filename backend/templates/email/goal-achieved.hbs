@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Goal Achievement</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .celebration { background: #d4edda; padding: 20px; border-radius: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="celebration">
+            <h1>🎉 Congratulations {{userName}}!</h1>
+            <h2>You achieved your goal: {{goalTitle}}</h2>
+            <p>{{goalDescription}}</p>
+            <p>Achieved on: {{achievedDate}}</p>
+            <a href="{{dashboardUrl}}" style="background: #667eea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 20px 0;">View Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

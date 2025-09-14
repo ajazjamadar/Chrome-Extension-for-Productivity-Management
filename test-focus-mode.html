@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Mode Test - Chrome Extension</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            color: #333;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #f97316;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .feature-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #f97316;
+        }
+        
+        .feature-section h2 {
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background: #e0f2fe;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #0ea5e9;
+        }
+        
+        .instructions h3 {
+            color: #0c4a6e;
+            margin-bottom: 15px;
+        }
+        
+        ol, ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #92400e;
+            font-weight: 600;
+        }
+        
+        .demo-sites {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .demo-site {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        
+        .demo-site:hover {
+            transform: translateY(-2px);
+            border-color: #f97316;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-focus { background: #f97316; }
+        .status-permanent { background: #ef4444; }
+        .status-allowed { background: #10b981; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Focus Mode Site Blocking Test</h1>
+        
+        <div class="instructions">
+            <h3>📋 How to Test the Focus Mode Feature</h3>
+            <ol>
+                <li>Load the Chrome extension in your browser</li>
+                <li>Click on the extension icon to open the popup</li>
+                <li>Navigate to the <span class="highlight">Focus</span> tab</li>
+                <li>In the "Focus Mode Site Management" section, add test sites</li>
+                <li>Try adding sites like: <code>youtube.com</code>, <code>facebook.com</code>, <code>instagram.com</code></li>
+                <li>Start a focus session and try visiting those sites</li>
+                <li>The sites should be blocked during the focus session only</li>
+            </ol>
+        </div>
+        
+        <div class="feature-section">
+            <h2>🆕 New Focus Mode Features</h2>
+            <ul>
+                <li><strong>Temporary Site Blocking:</strong> Block specific sites only during focus sessions</li>
+                <li><strong>Clean Interface:</strong> Modern UI with SVG icons and smooth animations</li>
+                <li><strong>Easy Management:</strong> Add and remove focus-specific blocked sites with confirmation dialogs</li>
+                <li><strong>Visual Distinction:</strong> Orange theme for focus-specific blocks vs. red for permanent blocks</li>
+                <li><strong>Smart Input:</strong> Automatically cleans up URLs (removes http/https and www)</li>
+            </ul>
+        </div>
+        
+        <div class="feature-section">
+            <h2>🎨 UI Improvements</h2>
+            <ul>
+                <li><strong>Professional Icons:</strong> Replaced emojis with clean SVG icons</li>
+                <li><strong>Responsive Design:</strong> Better layouts and spacing</li>
+                <li><strong>Hover Effects:</strong> Smooth animations and visual feedback</li>
+                <li><strong>Color Coding:</strong> Different colors for different types of blocks</li>
+                <li><strong>Empty States:</strong> Helpful messages when no sites are added</li>
+            </ul>
+        </div>
+        
+        <div class="feature-section">
+            <h2>🔍 Site Blocking Status Legend</h2>
+            <div class="demo-sites">
+                <div class="demo-site">
+                    <div><span class="status-indicator status-permanent"></span><strong>Permanent Block</strong></div>
+                    <p>Always blocked regardless of focus mode</p>
+                </div>
+                <div class="demo-site">
+                    <div><span class="status-indicator status-focus"></span><strong>Focus Block</strong></div>
+                    <p>Only blocked during focus sessions</p>
+                </div>
+                <div class="demo-site">
+                    <div><span class="status-indicator status-allowed"></span><strong>Allowed</strong></div>
+                    <p>Not blocked, free to access</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="feature-section">
+            <h2>🎯 Testing Scenarios</h2>
+            <ol>
+                <li><strong>Add Focus Sites:</strong> Add 3-4 test sites to focus mode blocking</li>
+                <li><strong>Start Focus Session:</strong> Begin a 25-minute focus session</li>
+                <li><strong>Test Blocking:</strong> Try to visit the added sites (should be blocked)</li>
+                <li><strong>End Session:</strong> Stop the focus session early or let it complete</li>
+                <li><strong>Verify Access:</strong> The focus-blocked sites should now be accessible</li>
+                <li><strong>Permanent vs Focus:</strong> Compare with permanently blocked sites</li>
+            </ol>
+        </div>
+        
+        <div class="instructions">
+            <h3>✅ Success Criteria</h3>
+            <ul>
+                <li>Sites can be added to focus mode blocking without errors</li>
+                <li>Focus-specific sites display with orange theme/icons</li>
+                <li>Sites are blocked only during active focus sessions</li>
+                <li>Sites become accessible again when focus mode ends</li>
+                <li>Remove functionality works with confirmation dialogs</li>
+                <li>UI is clean, modern, and responsive</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

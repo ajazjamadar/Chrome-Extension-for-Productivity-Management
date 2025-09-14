@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Extension Troubleshooting</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            color: #333;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #dc2626;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .error-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fee2e2;
+            border-radius: 12px;
+            border-left: 4px solid #dc2626;
+        }
+        
+        .solution-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #ecfdf5;
+            border-radius: 12px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .solution-section h2 {
+            color: #065f46;
+            margin-bottom: 15px;
+        }
+        
+        .steps {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #0ea5e9;
+        }
+        
+        .steps h3 {
+            color: #0c4a6e;
+            margin-bottom: 15px;
+        }
+        
+        ol, ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #92400e;
+            font-weight: 600;
+        }
+        
+        .code {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #374151;
+            margin: 10px 0;
+            border-left: 4px solid #6b7280;
+        }
+        
+        .warning {
+            background: #fff7ed;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f97316;
+            margin: 15px 0;
+        }
+        
+        .warning h4 {
+            color: #9a3412;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 Chrome Extension Connection Error Fix</h1>
+        
+        <div class="error-section">
+            <h2>⚠️ Error Encountered</h2>
+            <p><strong>Error Message:</strong></p>
+            <div class="code">Error: Could not establish connection. Receiving end does not exist.</div>
+            <p>This error occurs when the Chrome extension popup cannot communicate with the background script (service worker).</p>
+        </div>
+        
+        <div class="solution-section">
+            <h2>✅ Quick Solution</h2>
+            <p>This issue is easily fixed by reloading the Chrome extension. Here's how:</p>
+        </div>
+        
+        <div class="steps">
+            <h3>📋 Step-by-Step Fix</h3>
+            <ol>
+                <li>Open Chrome and go to <span class="highlight">chrome://extensions/</span></li>
+                <li>Find "ProductivityTracker Pro" extension</li>
+                <li>Click the <span class="highlight">🔄 Reload</span> button (circular arrow icon)</li>
+                <li>Alternatively, toggle the extension <span class="highlight">OFF</span> and then <span class="highlight">ON</span></li>
+                <li>Try using the extension again</li>
+            </ol>
+        </div>
+        
+        <div class="warning">
+            <h4>🔧 Alternative Methods</h4>
+            <ul>
+                <li><strong>Use the Extension Reload Button:</strong> Click the orange reload button in the extension popup</li>
+                <li><strong>Restart Chrome:</strong> Close and reopen your browser completely</li>
+                <li><strong>Clear Extension Data:</strong> Go to chrome://extensions/, click "Details" on the extension, then "Extension options" → "Clear data"</li>
+            </ul>
+        </div>
+        
+        <div class="solution-section">
+            <h2>🔍 Why This Happens</h2>
+            <p>Chrome extensions use service workers that can occasionally crash or stop responding. Common causes include:</p>
+            <ul>
+                <li>Chrome updates or restarts</li>
+                <li>Extension code changes during development</li>
+                <li>Background script errors or timeouts</li>
+                <li>Memory limitations</li>
+            </ul>
+        </div>
+        
+        <div class="steps">
+            <h3>🚀 Prevention Tips</h3>
+            <ul>
+                <li>Keep Chrome updated to the latest version</li>
+                <li>Avoid having too many extensions installed</li>
+                <li>Restart Chrome periodically</li>
+                <li>Clear browser cache and data occasionally</li>
+            </ul>
+        </div>
+        
+        <div class="solution-section">
+            <h2>🎯 Focus Mode Should Work After Reload</h2>
+            <p>Once you've reloaded the extension, the focus mode site management should work perfectly:</p>
+            <ul>
+                <li>✅ Add sites to focus mode blocking</li>
+                <li>✅ Remove sites with confirmation dialogs</li>
+                <li>✅ Start/stop focus sessions</li>
+                <li>✅ View blocked sites list</li>
+            </ul>
+        </div>
+        
+        <div class="warning">
+            <h4>💡 Pro Tip</h4>
+            <p>If you're frequently experiencing this issue during development, it's normal! Extension service workers are designed to restart automatically, but manual reloads help during active development.</p>
+        </div>
+    </div>
+</body>
+</html>
